@@ -1,5 +1,5 @@
 ---
-#Drupal settings
+#Настройка Drupal
 drupal_domain: "your_domain.com"
 drupal_composer_install_dir: "/var/www/drupal"
 drupal_core_path: "{{ drupal_composer_install_dir }}/web"
@@ -16,7 +16,7 @@ drupal_composer_project_options: "--prefer-dist --stability dev --no-interaction
 drupal_composer_dependencies:
   - "drush/drush:^{{ drush_version }}"
 
-# System preparation
+# Подготовка системы
 system_packages:
   - unzip
   - git
@@ -24,7 +24,7 @@ system_packages:
   - wget
   - ca-certificates
 
-# PHP settings
+#Настройка PHP
 php_version: '8.3'
 php_enable_php_fpm: true
 php_packages_extra:
@@ -40,7 +40,7 @@ php_packages_extra:
   - "php{{ php_version }}-bcmath"
   - "php{{ php_version }}-imagick"
 
-# MySQL Settings
+#Настройка MySQL
 mysql_databases:
   - name: "{{ drupal_db_name }}"
     encoding: "utf8mb4"
@@ -59,7 +59,7 @@ mysql_config_override:
     option: innodb_buffer_pool_size
     value: 256M
 
-# Nginx settings
+# Настройка Nginx
 nginx_vhosts:
   - listen: "80"
     server_name: "{{ drupal_domain }} www.{{ drupal_domain }}"
@@ -136,7 +136,7 @@ nginx_remove_default_vhost: true
 nginx_ppa_use: true
 nginx_ppa_version: stable
 
-# Additional PHP settings
+# Доп настройки PHP
 php_ini_settings:
   - option: memory_limit
     value: 256M
@@ -161,7 +161,7 @@ php_ini_settings:
   - option: session.cookie_samesite
     value: Strict
 
-# File permissions
+# Настройка доступа к файлам
 file_permissions:
   - path: "{{ drupal_composer_install_dir }}"
     owner: www-data
@@ -173,7 +173,7 @@ file_permissions:
     mode: "0775"
     recurse: true
 
-# Cron jobs
+# Применение Cron
 cron_jobs:
   - name: "Drupal cron"
     job: "cd {{ drupal_core_path }} && ../vendor/bin/drush cron"
