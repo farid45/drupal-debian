@@ -1,4 +1,4 @@
-# Установка WordPress на Debian ARM64 в UTM
+# Установка NGINX, СУБД Postgres, интерпретатора PHP и Drupal.
 
 Этот документ описывает все шаги, которые я выполнил для развертывания WordPress на виртуальной машине Debian ARM64 с использованием UTM и Ansible.
 
@@ -21,27 +21,24 @@ ip a
 
 1. **Создал рабочую папку**:
 ```bash
-mkdir ~/wordpress-deploy && cd ~/wordpress-deploy
+mkdir ~/drupal-debian && cd ~/drupal-debian
 ```
 2. **Создал inventory.ini (указал IP виртуальной машины)**:
 ```ini
-[webservers]
-192.168.64.10 ansible_user=debian ansible_ssh_pass=debian
-[webservers:vars]
+[drupal_servers]
+192.168.64.10 ansible_user=debian ansible_ssh_private_key_file=~/.ssh/id_rsa
+
+[drupal_servers:vars]
 ansible_python_interpreter=/usr/bin/python3
-```
-3. **Установил необходимые коллекции Ansible**:
-```bash
-ansible-galaxy collection install community.mysql
+
+ansible_become=true
+ansible_become_method=sudo
 ```
 
 ## 3. Подготовка Playbook и конфигов
 
-1. **Создал install_wordpress.yml (основной сценарий развертывания)**.
-2. **Создал шаблоны конфигурации**:
-* wordpress.conf.j2 (виртуальный хост Apache)
-* wp-config.php.j2 (настройки WordPress)
-3. **Проверил доступность сервера**:
+1. **Создал playbook.yml (основной сценарий развертывания)**.
+2. **Проверил доступность сервера**:
 ```bash
 ansible webservers -i inventory.ini -m ping
 ```
@@ -50,36 +47,11 @@ ansible webservers -i inventory.ini -m ping
 
 1. **Выполнил playbook (с записью логов)**:
 ```bash
-ansible-playbook -i inventory.ini install_wordpress.yml -vvv > install.log 2>&1
+ansible-playbook -i inventory.ini playbook.yml -vvv > ansible.log 2>&1
 ```
 2. **Проверил результат**:
 * Открыл в браузере: http://192.168.64.10
-* Если видна стандартная страница Apache (It works!), выполнил:
-```bash
-ansible webservers -i inventory.ini -a "sudo systemctl restart apache2"
-```
-## 5. Решение проблем
-
-### Случай 1: Ошибка 403 Forbidden
-
-1. **Проверил права доступа**:
-```bash
-sudo chown -R www-data:www-data /var/www/wordpress
-sudo chmod -R 755 /var/www/wordpress
-```
-2. **Проверил конфиг Apache**:
-```bash
-sudo nano /etc/apache2/sites-available/wordpress.conf
-```
-Убедился, что есть:
-
-```apache
-<Directory /var/www/wordpress>
-    Options FollowSymLinks
-    AllowOverride All
-    Require all granted
-</Directory>
-```
+[s1.png]
 3. **Перезапустил Apache**:
 bash
 sudo systemctl restart apache2
