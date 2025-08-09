@@ -51,7 +51,7 @@ ansible-playbook -i inventory.ini playbook.yml -vvv > ansible.log 2>&1
 ```
 2. **Проверил результат**:
 * Открыл в браузере: http://192.168.64.10
-[s1.png]
+![s](s1.png)
 3. **Перезапустил Apache**:
 bash
 sudo systemctl restart apache2
