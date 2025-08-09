@@ -51,43 +51,7 @@ ansible-playbook -i inventory.ini playbook.yml -vvv > ansible.log 2>&1
 2. **Проверил результат**:
 * Открыл в браузере: http://192.168.64.10
 ![s](s1.png)
-3. **Перезапустил Apache**:
-bash
-sudo systemctl restart apache2
-### Случай 2: Отсутствует index.php
-
-1. **Проверил содержимое папки**:
-```bash
-ls -la /var/www/wordpress
-```
-2. **Если папка пуста — переустановил WordPress**:
-```bash
-sudo rm -rf /var/www/wordpress/*
-cd /tmp
-wget https://wordpress.org/latest.tar.gz
-tar -xzvf latest.tar.gz
-sudo cp -r wordpress/* /var/www/wordpress/
-```
-## 6. Проверка работоспособности
-
-1. **Открыл WordPress в браузере**:
-```text
-http://192.168.64.10
-```
-2. **Вход в админку**:
-```text
-http://192.168.64.10/wp-admin
-```
-* Логин: admin
-* Пароль: admin_secure_password (из install_wordpress.yml)
-7. Полезные команды для диагностики
-
-
-|Команда| Описание |
-|:---------------------------|--------------:|
-|sudo tail -f /var/log/apache2/error.log | Просмотр логов Apache |
-|curl -I http://localhost|	Проверка HTTP-ответа |
-|sudo apache2ctl configtest |	Проверка конфигурации|
+* Все работает!
 
 ## Итог
 
